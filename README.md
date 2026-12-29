@@ -1,5 +1,7 @@
 # Universal Prompt Studio
 
+**[Install in Codex, Claude, ChatGPT, Gemini, Copilot or Cursor](INSTALLATION.md)** · Includes chat-based setup for other assistants.
+
 An installable agent skill for creating, improving and testing AI prompts. The skill runs inside a compatible agent using its available tools. It has no independent server or API key.
 
 ## Install in Codex
