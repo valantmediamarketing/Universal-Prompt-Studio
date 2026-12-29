@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Generator"
+  short_description: "Create, improve, and test reusable AI prompts"
+  default_prompt: "Use $prompt-generator to turn my goal into a reusable prompt."

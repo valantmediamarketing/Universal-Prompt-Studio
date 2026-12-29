@@ -1,27 +1,39 @@
 # Universal Prompt Studio
 
-A portable prompt generator for any audience, domain or AI assistant. No account, API key or installation is required to use the master prompt.
+An installable agent skill for creating, improving and testing AI prompts. The skill runs inside a compatible agent using its available tools. It has no independent server or API key.
 
-## Quick start
-1. Open MASTER-PROMPT.md and copy its contents into a new AI chat.
-2. Describe your task in ordinary language. Add examples or constraints if you have them.
-3. Copy the generated prompt into your preferred AI assistant. Review its assumptions first.
+## Install in Codex
 
-You can also attach MASTER-PROMPT.md to a chat and ask the assistant to follow it. The assistant needs access to any files or tools referenced in your request.
+Clone this repository, then copy the entire `skills/prompt-generator` folder into your project's `.agents/skills/` directory or your personal `~/.agents/skills/` directory. Start a new Codex session if it does not appear immediately.
 
-## Examples
-- “Create a prompt to help a small bakery plan a month of social posts.”
-- “Build a reusable prompt for reviewing a research paper. Include citation checks.”
-- “Make a prompt that turns meeting notes into an action register. Use only the supplied notes.”
+For example, from the cloned repository in PowerShell, to install in the current project directory:
+
+```powershell
+New-Item -ItemType Directory -Force .agents/skills
+Copy-Item -Recurse skills/prompt-generator .agents/skills/
+```
+
+For another project, replace the destination with that project's skills directory. Check for an existing skill before copying.
+
+## Use
+
+Ask “Use $prompt-generator to create a reusable prompt for a bakery's monthly content plan.” Natural requests to create, improve or test prompts can also activate the skill.
+
+Choose quick, detailed, reusable, improve or test mode. Detailed is the default. Supply your audience, target tool, constraints and source material when relevant.
+
+## Other assistants
+
+For an assistant without skill support, copy [MASTER-PROMPT.md](MASTER-PROMPT.md) into a chat and describe your goal. Other agent products may support skill folders with their own installation paths. Consult their documentation.
 
 ## Files
-- MASTER-PROMPT.md contains the complete portable generator.
-- TEMPLATE.md contains the editable output structure.
-- examples/ contains example generated prompts.
-- EVALUATION.md contains manual acceptance tests.
 
-## Capabilities
-The generator adapts to the task, asks focused questions when necessary, checks evidence and produces reusable prompts. Tool access depends on the assistant running it. It cannot grant browsing, file access or execution capabilities.
+- [Skill entrypoint](skills/prompt-generator/SKILL.md)
+- [Mode guidance](skills/prompt-generator/references/modes.md)
+- [Portable master prompt](MASTER-PROMPT.md)
+- [Editable template](TEMPLATE.md)
+- [Examples](examples/)
+- [Manual acceptance tests](EVALUATION.md)
 
-## Sharing
-Copy this folder into a repository of your choice. No private Valant Media files are included. Review any examples you add for confidential information.
+## Limits
+
+Research and file access depend on the host agent. Testing in the evaluation guide is manual. Review generated prompts and any assumptions before using them.
